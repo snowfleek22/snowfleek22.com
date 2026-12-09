@@ -51,7 +51,7 @@
                         <div class="home-info padd-15">
                             <h3 class="hello">Hello, my name is <span class="name">Simon Kamau</span></h3>
                             <h3 class="my-profession">I am <span class="typing">a Web Designer</span></h3>
-                            <p>I am a developer with extensive experience over 3 months. My expertise is to create web design...  </p>
+                            <p>I am a developer with extensive experience ove 2 years. My expertise is to create web design...  </p>
                             <a href="#contact" class="btn hire-me">Hire me</a>
                         </div>
                         <div class="home-img">
@@ -89,8 +89,29 @@
                                     <p>Gender: <span>Male</span></p>
                                 </div>
                                 <div class="info-items padd-15">
-                                    <p>Age: <span>22</span></p>
+                                    <p>Age: <span id="age"></span></p>
                                 </div>
+<script>
+function calculateAge() {
+    const birthDate = new Date("2003-03-25");
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const birthdayNotReached =
+        today.getMonth() < birthDate.getMonth() ||
+        (today.getMonth() === birthDate.getMonth() &&
+         today.getDate() < birthDate.getDate());
+
+    if (birthdayNotReached) {
+        age--;
+    }
+
+    document.getElementById("age").textContent = age;
+}
+
+calculateAge();
+</script>
                                 <div class="info-items padd-15">
                                     <p>Nationality: <span>Kenyan</span></p>
                                 </div>
